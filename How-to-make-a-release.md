@@ -5,7 +5,7 @@
 - add a line to `navbar.html` reflecting a new release
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
     - for releases, we also add an authors section (this is not present for the "current" section)
-- merge the PR into main using SQUASH and merge ... the release PR should be a single commit
+- merge the PR into master using SQUASH and merge ... the release PR should be a single commit
 
 # Test the software
 - from your PR branch first run `pip install -e .` and then `make` and `make build-doc` and assert that all runs without errors
@@ -23,7 +23,7 @@
 
 # Prepare stable docs
 
-- from main, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
+- from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
 - push the `maint/0.2` branch to upstream
 - build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
 - on the `gh-pages` branch:
@@ -36,7 +36,7 @@
 - run `twine upload dist/*` to upload to pypi
 
 # Finalize the release
-- make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/main`
+- make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
