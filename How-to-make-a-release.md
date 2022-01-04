@@ -2,7 +2,7 @@
 # Start a new PR, preparing a release
 
 - edit version in `__init__.py` ... we use `X.Y`, ... and `X.Y.dev0` for development versions
-- add a line to the `html_context["versions_dropdown"]` dictionary in the `doc/conf.py` file reflecting a new release
+- add a line to `navbar.html` reflecting a new release
 - edit `whats_new.rst` according to the schema that was used for previous releases (changelog, bug, api)
     - for releases, we also add an authors section (this is not present for the "current" section)
 - merge the PR into main using SQUASH and merge ... the release PR should be a single commit
