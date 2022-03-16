@@ -41,4 +41,4 @@
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
 - close milestone and project on GitHub ... open new milestone and project for next version, in case you did not do so already
 - increment the version in `__init__.py` and append `.dev0`. E.g., after releasing `v0.2`, the `__version__` variable in `__init__.py` should be `0.2`. Now after the release it should be changed to `0.3.dev0` because this is the development version of `v0.3`
-- add a `current` section to the changelog `whats_new.rst`
+- add a new section to the changelog `whats_new.rst` saying `0.3 (unreleased)`, to reflect the development version changelog
