@@ -33,7 +33,7 @@
     - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
 
 # Push to PyPI (needs admin access)
-- run `twine upload dist/*` to upload to pypi
+- This is done automatically via a GitHub action (see [here](https://github.com/autoreject/autoreject/blob/master/.github/workflows/python-publish.yml)) once you create a GitHub release (see below).
 
 # Finalize the release
 - make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
