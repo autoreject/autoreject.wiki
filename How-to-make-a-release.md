@@ -1,4 +1,3 @@
-
 # Start a new PR, preparing a release
 
 - edit version in `__init__.py` ... we use `X.Y`, ... and `X.Y.dev0` for development versions
@@ -12,6 +11,7 @@
     - inspect the built docs for errors
 
 # Prepare for pushing to PyPI
+
 - run `pip install -U setuptools wheel twine` to prepare for building the dist
 - run `python setup.py sdist bdist_wheel` ... build the dist
 - Upload to test-pypi:
@@ -26,16 +26,18 @@
 - from master, branch off a `maint/0.2` branch (or whatever the version-to-be-released is)
 - push the `maint/0.2` branch to upstream
 - build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
-- on the `gh-pages` branch:
+- on the `master` branch in **this different repo**: https://github.com/autoreject/autoreject.github.io
     - add a new folder `v0.2` where you put the contents of `doc/_build/html`
     - replace the contents of the `stable` folder with the contents of `doc/_build/html`
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
-    - push all of this, so that it's upstream in mne-tools's `gh-pages` branch
+    - push all of this, so that it's upstream in autorejects's `master` branch of the `autoreject.github.io` repo
 
 # Push to PyPI (needs admin access)
+
 - This is done automatically via a GitHub action (see [here](https://github.com/autoreject/autoreject/blob/master/.github/workflows/python-publish.yml)) once you create a GitHub release (see below).
 
 # Finalize the release
+
 - make an annotated tag for the version: `git tag -a -m "v0.2" v0.2 upstream/master`
 - push the tag to GitHub: `git push upstream v0.2`
 - use the GitHub feature "Releases" to make a new release on the newly pushed tag, e.g. `v0.2`. Use `v0.2` for all fields (version number, name, description), otherwise they get auto-populated with annoying things.
