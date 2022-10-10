@@ -28,6 +28,8 @@
 - build the docs from this `maint/0.2` branch (everything should work because we checked it in the steps before), using `make build-docs`, resulting in contents in the `doc/_build/html` folder.
 - on the `master` branch in **this different repo**: https://github.com/autoreject/autoreject.github.io
     - add a new folder `v0.2` where you put the contents of `doc/_build/html`
+        - **NOTE** `v0.2` reflects the version-to-be-released. However, if only a patch version is to be released (e.g., `0.2.1`), then
+          do **not** create a new folder, and instead just use the already existing folder for the steps below (in this example `v0.2`)
     - replace the contents of the `stable` folder with the contents of `doc/_build/html`
     - this is effectively duplicating the `doc/_build/html` contents, but that's okay, and we want that (see [wiki entry on docs](https://github.com/mne-tools/mne-bids/wiki/Explanation-of-Documentation-Setup))
     - push all of this, so that it's upstream in autorejects's `master` branch of the `autoreject.github.io` repo
